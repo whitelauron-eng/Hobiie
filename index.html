@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobi Land - Kelas V</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌈 HOBI LAND</h1>
+        <p>Petualangan Seru Mengenal Hobi</p>
+    </header>
+
+    <main>
+        <section id="beranda" class="halaman aktif">
+            <div class="ilustrasi">🎨 📚 ⚽ 🎸</div>
+            <h2>Halo, Sahabat Hobi!</h2>
+            <p>
+                Selamat datang di Hobi Land.
+                Mari mengenal berbagai hobi,
+                manfaatnya, dan ceritakan hobimu!
+            </p>
+            <button onclick="mulai()">Mulai Petualangan 🚀</button>
+        </section>
+
+        <section id="materi" class="halaman">
+            <h2>🔎 Mengenal Hobi</h2>
+            <p>
+                Hobi adalah kegiatan yang disukai
+                dan dilakukan pada waktu senggang.
+            </p>
+
+            <div class="pilihan">
+                <button onclick="pilihHobi('Membaca')">📚 Membaca</button>
+                <button onclick="pilihHobi('Melukis')">🎨 Melukis</button>
+                <button onclick="pilihHobi('Berkebun')">🌱 Berkebun</button>
+                <button onclick="pilihHobi('Bermain musik')">🎸 Bermain musik</button>
+            </div>
+
+            <p id="pesan"></p>
+            <button onclick="bicara()">🔊 Dengarkan Materi</button>
+            <button onclick="kePermainan()">Lanjut bermain →</button>
+        </section>
+
+        <section id="permainan" class="halaman">
+            <h2>🧩 Tebak Hobi!</h2>
+            <div class="ilustrasi">🖌️ 🖼️</div>
+            <p>
+                Seseorang menggunakan kuas dan cat
+                untuk membuat gambar di atas kanvas.
+                Apa hobinya?
+            </p>
+
+            <div class="pilihan">
+                <button onclick="jawab(false)">⚽ Sepak bola</button>
+                <button onclick="jawab(true)">🎨 Melukis</button>
+                <button onclick="jawab(false)">📖 Membaca</button>
+            </div>
+
+            <p id="hasil"></p>
+            <button onclick="keCerita()">Lanjut →</button>
+        </section>
+
+        <section id="cerita" class="halaman">
+            <h2>🎤 Ini Hobiku!</h2>
+            <p>Ceritakan hobimu dan alasan kamu menyukainya.</p>
+
+            <textarea id="ceritaku"
+                placeholder="Hobiku adalah ... Aku menyukainya karena ...">
+            </textarea>
+
+            <button onclick="simpanCerita()">Simpan Cerita ⭐</button>
+            <p id="konfirmasi"></p>
+        </section>
+    </main>
+
+    <footer>
+        Media Pembelajaran Bahasa Indonesia · Kelas V · Bab III
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
