@@ -1,86 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hobi Land - Kelas V</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <header>
-        <h1>🌈 HOBI LAND</h1>
-        <p>Petualangan Seru Mengenal Hobi</p>
-    </header>
-
-    <main>
-        <section id="beranda" class="halaman aktif">
-            <div class="ilustrasi">🎨 📚 ⚽ 🎸</div>
-            <h2>Halo, Sahabat Hobi!</h2>
-            <p>
-                Selamat datang di Hobi Land.
-                Mari mengenal berbagai hobi,
-                manfaatnya, dan ceritakan hobimu!
-            </p>
-            <button onclick="mulai()">Mulai Petualangan 🚀</button>
-        </section>
-
-        <section id="materi" class="halaman">
-            <h2>🔎 Mengenal Hobi</h2>
-            <p>
-                Hobi adalah kegiatan yang disukai
-                dan dilakukan pada waktu senggang.
-            </p>
-
-            <div class="pilihan">
-                <button onclick="pilihHobi('Membaca')">📚 Membaca</button>
-                <button onclick="pilihHobi('Melukis')">🎨 Melukis</button>
-                <button onclick="pilihHobi('Berkebun')">🌱 Berkebun</button>
-                <button onclick="pilihHobi('Bermain musik')">🎸 Bermain musik</button>
-            </div>
-
-            <p id="pesan"></p>
-            <button onclick="bicara()">🔊 Dengarkan Materi</button>
-            <button onclick="kePermainan()">Lanjut bermain →</button>
-        </section>
-
-        <section id="permainan" class="halaman">
-            <h2>🧩 Tebak Hobi!</h2>
-            <div class="ilustrasi">🖌️ 🖼️</div>
-            <p>
-                Seseorang menggunakan kuas dan cat
-                untuk membuat gambar di atas kanvas.
-                Apa hobinya?
-            </p>
-
-            <div class="pilihan">
-                <button onclick="jawab(false)">⚽ Sepak bola</button>
-                <button onclick="jawab(true)">🎨 Melukis</button>
-                <button onclick="jawab(false)">📖 Membaca</button>
-            </div>
-
-            <p id="hasil"></p>
-            <button onclick="keCerita()">Lanjut →</button>
-        </section>
-
-        <section id="cerita" class="halaman">
-            <h2>🎤 Ini Hobiku!</h2>
-            <p>Ceritakan hobimu dan alasan kamu menyukainya.</p>
-
-            <textarea id="ceritaku"
-                placeholder="Hobiku adalah ... Aku menyukainya karena ...">
-            </textarea>
-
-            <button onclick="simpanCerita()">Simpan Cerita ⭐</button>
-            <p id="konfirmasi"></p>
-        </section>
-    </main>
-
-    <footer>
-        Media Pembelajaran Bahasa Indonesia · Kelas V · Bab III
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hobi Land — Kelas V Bab III</title>
+<style>
+:root{--ink:#25304a;--muted:#68738a;--pink:#ff7e9d;--yellow:#ffd166;--blue:#79c8f2;--green:#8ed6ad;--purple:#b9a0f5;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4d9,#f5edff 48%,#e8f8ff);min-height:100vh}
+button{font:inherit;border:0;cursor:pointer}.app{max-width:1050px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:1000;font-size:clamp(23px,4vw,34px);letter-spacing:-1px}.brand span{color:#f06d91}.pill{background:#fff;border:2px solid #ffffffb8;border-radius:99px;padding:9px 14px;font-weight:800;box-shadow:0 5px 16px #6a5b8b12}
+.panel{background:#ffffffdf;border:2px solid #fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 14px 40px #61548b18}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;overflow:hidden;background:linear-gradient(120deg,#fff,#fff7e7)}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:10px 0 14px;letter-spacing:-2px}h2{font-size:clamp(24px,4vw,34px);margin:8px 0}h3{margin:8px 0}.sub{color:var(--muted);line-height:1.6;font-size:17px}.art{min-height:220px;border-radius:25px;background:linear-gradient(145deg,#dff4ff,#fce4ed);display:grid;place-items:center;font-size:clamp(80px,15vw,150px);position:relative}.art:after{content:"✦  ✧  ✦";position:absolute;top:15px;right:20px;color:#e5a83b;font-size:24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{padding:13px 20px;border-radius:16px;background:#f27d9b;color:white;font-weight:900;box-shadow:0 5px 0 #d65c7b;transition:.12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d65c7b}.btn.alt{background:#79bfe9;box-shadow:0 5px 0 #4f9ac8}.btn.soft{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e4e4ec;border:1px solid #eee}.btn.green{background:#72c99b;box-shadow:0 5px 0 #48a879}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:25px 4px 12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:2px solid white;border-radius:22px;padding:18px;box-shadow:0 8px 24px #61548b12;min-height:170px;display:flex;flex-direction:column;gap:8px}.card .emoji{font-size:44px}.card p{color:var(--muted);margin:0;line-height:1.45}.card button{margin-top:auto;align-self:flex-start}.tag{font-size:12px;font-weight:900;color:#8a6bc1;background:#f1eaff;padding:6px 10px;border-radius:99px;display:inline-block}
+.screen{display:none}.screen.active{display:block}.crumb{color:var(--muted);font-weight:800;margin-bottom:12px}.question{background:#fff7e7;border:2px dashed #f3c76e;padding:18px;border-radius:20px;margin:16px 0}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{background:#fff;border:2px solid #e9e9f2;border-radius:16px;padding:14px;text-align:left;font-weight:800;color:var(--ink)}.option:hover{border-color:#f27d9b}.option.selected{border-color:#f27d9b;background:#fff0f4}.feedback{margin-top:14px;padding:12px 15px;border-radius:14px;font-weight:800;display:none}.feedback.show{display:block}.good{background:#e5f8ed;color:#23764a}.bad{background:#fff0df;color:#9b5c16}
+.progress{height:10px;background:#eee9f8;border-radius:99px;overflow:hidden;flex:1}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8aa8,#f9c45c);border-radius:99px}.bar{display:flex;align-items:center;gap:12px;margin:12px 0 22px}.bigemoji{font-size:clamp(62px,10vw,100px);text-align:center;background:#f1f8ff;border-radius:20px;padding:12px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #e7e4f2;border-radius:13px;padding:10px 13px;font-weight:800}.chip.picked{background:#e8f7ee;border-color:#78c99a}.storygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.story{background:#fff;border:2px solid #eee;border-radius:17px;padding:14px;text-align:center;font-size:14px;font-weight:800}.story b{display:block;font-size:35px;margin-bottom:6px}.textbox{width:100%;min-height:105px;border:2px solid #e7e4f2;border-radius:16px;padding:14px;font:inherit;font-size:16px;resize:vertical}.footer{text-align:center;color:#8790a4;font-size:12px;margin:22px 0 8px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.art{min-height:150px}.cards{grid-template-columns:1fr}.options{grid-template-columns:1fr}.storygrid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">🌈 HOBI <span>LAND</span></div><div class="pill">📚 Bahasa Indonesia · Kelas V</div></header>
+<section id="home" class="screen active">
+ <div class="panel hero"><div><span class="tag">BAB III · EKSPRESI DIRI MELALUI HOBI</span><h1>Hobi itu seru!<br>Ayo jelajahi.</h1><p class="sub">Kenali berbagai hobi, temukan manfaatnya, lalu ceritakan hobimu dengan percaya diri. Belajar sambil bermain!</p><div class="actions"><button class="btn" onclick="go('map')">Mulai petualangan 🚀</button><button class="btn soft" onclick="soundToggle()">🔊 Suara: <span id="soundlabel">Aktif</span></button></div></div><div class="art">🎨📚⚽</div></div>
+ <div class="section-title"><div><h2>3 dunia pembelajaran</h2><div class="sub">Pilih dunia yang ingin kamu jelajahi.</div></div><div class="pill">⭐ <span id="stars">0</span> bintang</div></div>
+ <div class="cards">
+  <article class="card" style="background:#eaf7ff"><div class="emoji">🔎</div><h3>1. Mengenal Hobi</h3><p>Amati gestur, pasangkan benda, dan temukan informasi tentang hobi.</p><button class="btn alt" onclick="go('worldA')">Jelajahi</button></article>
+  <article class="card" style="background:#fff3dc"><div class="emoji">🧪</div><h3>2. Manfaat Hobi</h3><p>Ikuti kisah Nina, susun cerita, kenali kosakata, dan temukan manfaat hobi.</p><button class="btn" onclick="go('worldB')">Jelajahi</button></article>
+  <article class="card" style="background:#eaf8ed"><div class="emoji">🎤</div><h3>3. Ini Hobiku</h3><p>Kenali hobi unik dan siapkan cerita tentang hobimu sendiri.</p><button class="btn green" onclick="go('worldC')">Jelajahi</button></article>
+ </div>
+</section>
+<section id="map" class="screen"><div class="panel"><div class="crumb">🏠 Beranda / Peta belajar</div><h2>Pilih petualanganmu!</h2><p class="sub">Selesaikan aktivitas untuk mengumpulkan bintang.</p><div class="cards">
+<div class="card"><div class="emoji">🔎</div><h3>Dunia 1 · Mengenal Hobi</h3><p>Tebak hobi, baca informasi, dan temukan minat.</p><button class="btn alt" onclick="go('worldA')">Masuk</button></div>
+<div class="card"><div class="emoji">🎨</div><h3>Dunia 2 · Manfaat Hobi</h3><p>Belajar dari kisah Hobi Baru Nina.</p><button class="btn" onclick="go('worldB')">Masuk</button></div>
+<div class="card"><div class="emoji">🌟</div><h3>Dunia 3 · Ini Hobiku</h3><p>Jelajahi hobi unik dan ceritakan hobimu.</p><button class="btn green" onclick="go('worldC')">Masuk</button></div></div><div class="actions"><button class="btn soft" onclick="go('home')">← Beranda</button></div></div></section>
+<section id="worldA" class="screen"><div class="panel"><div class="crumb">🏠 / Dunia 1</div><h2>🔎 Mengenal Hobi</h2><p class="sub">Hobi adalah kegiatan yang disukai dan dilakukan pada waktu senggang. Mari amati dan temukan informasi!</p><div class="cards">
+<div class="card"><div class="emoji">🤸</div><h3>Tebak Gestur</h3><p>Perhatikan petunjuk gerak, lalu tebak hobinya.</p><button class="btn alt" onclick="go('quizA')">Mainkan</button></div>
+<div class="card"><div class="emoji">🧩</div><h3>Pasangkan Benda</h3><p>Hubungkan benda dengan kegiatan yang sesuai.</p><button class="btn alt" onclick="go('match')">Mainkan</button></div>
+<div class="card"><div class="emoji">📰</div><h3>Detektif Informasi</h3><p>Latih kecermatan menemukan informasi dari teks.</p><button class="btn alt" onclick="go('readA')">Baca & jawab</button></div></div><div class="actions"><button class="btn soft" onclick="go('map')">← Peta belajar</button></div></div></section>
+<section id="quizA" class="screen"><div class="panel"><div class="crumb">Dunia 1 / Tebak Gestur</div><h2>Tebak hobinya!</h2><div class="bigemoji">🖌️🖼️</div><div class="question"><b>Petunjuk:</b> Seseorang memegang kuas, mencelupkannya ke cat, lalu membuat gambar di atas kanvas. Apa hobinya?</div><div class="options"><button class="option" onclick="answer(this,false)">⚽ Bermain sepak bola</button><button class="option" onclick="answer(this,true)">🎨 Melukis</button><button class="option" onclick="answer(this,false)">📚 Membaca</button><button class="option" onclick="answer(this,false)">🚲 Bersepeda</button></div><div id="qfeedback" class="feedback"></div><div class="actions"><button class="btn soft" onclick="go('worldA')">← Kembali</button></div></div></section>
+<section id="match" class="screen"><div class="panel"><div class="crumb">Dunia 1 / Pasangkan Benda</div><h2>Benda ini untuk hobi apa?</h2><p class="sub">Pilih benda, lalu pilih kegiatan yang sesuai.</p><div class="bigemoji" id="matchemoji">🎸</div><div class="options"><button class="option" onclick="matchAnswer(this,false)">📖 Membaca</button><button class="option" onclick="matchAnswer(this,true)">🎸 Bermain gitar</button><button class="option" onclick="matchAnswer(this,false)">🌱 Berkebun</button><button class="option" onclick="matchAnswer(this,false)">🏊 Berenang</button></div><div id="mfeedback" class="feedback"></div><div class="actions"><button class="btn soft" onclick="go('worldA')">← Kembali</button></div></div></section>
+<section id="readA" class="screen"><div class="panel"><div class="crumb">Dunia 1 / Membaca</div><h2>📖 Reno dan Barang Bekas</h2><p class="sub">Reno tertarik membuat video tentang kegiatan mendaur ulang barang bekas. Ia mendapat inspirasi setelah menonton video anak yang memanfaatkan waktu senggang untuk kegiatan bermanfaat. Dengan dukungan Mang, Reno belajar merekam, mengedit, dan membagikan videonya agar dapat menginspirasi orang lain.</p><div class="question"><b>Pertanyaan:</b> Mengapa Reno ingin membuat video tentang daur ulang?</div><div class="options"><button class="option" onclick="readAnswer(this,false)">Agar terkenal sebagai pemain sepak bola.</button><button class="option" onclick="readAnswer(this,true)">Agar orang lain terinspirasi melakukan kegiatan bermanfaat.</button><button class="option" onclick="readAnswer(this,false)">Agar tidak perlu belajar hal baru.</button></div><div id="rfeedback" class="feedback"></div><p class="sub" style="font-size:13px">Ringkasan pembelajaran yang disusun ulang, bukan kutipan teks buku.</p><div class="actions"><button class="btn soft" onclick="go('worldA')">← Kembali</button></div></div></section>
+<section id="worldB" class="screen"><div class="panel"><div class="crumb">🏠 / Dunia 2</div><h2>🎨 Manfaat Hobi</h2><p class="sub">Hobi dapat membantu kita mengisi waktu, mencoba hal baru, mengembangkan kreativitas, dan menemukan minat.</p><div class="cards">
+<div class="card"><div class="emoji">🖼️</div><h3>Kisah Hobi Baru Nina</h3><p>Bantu Nina menyusun kembali alur pengalamannya mencoba melukis.</p><button class="btn" onclick="go('story')">Susun cerita</button></div>
+<div class="card"><div class="emoji">🔤</div><h3>Detektif Imbuhan me-</h3><p>Kenali kata berimbuhan me- dan kata dasarnya.</p><button class="btn" onclick="go('prefix')">Mulai</button></div>
+<div class="card"><div class="emoji">💡</div><h3>Manfaat Hobi</h3><p>Pikirkan manfaat lain dari hobi dan pilih gagasan yang tepat.</p><button class="btn" onclick="go('benefits')">Mainkan</button></div></div><div class="actions"><button class="btn soft" onclick="go('map')">← Peta belajar</button></div></div></section>
+<section id="story" class="screen"><div class="panel"><div class="crumb">Dunia 2 / Hobi Baru Nina</div><h2>🧩 Susun alur cerita Nina</h2><p class="sub">Ketuk gambar sesuai urutan cerita yang masuk akal. Ini latihan reorganisasi cerita dengan bantuan enam gambar.</p><div class="storygrid" id="storygrid"></div><div id="storyfeedback" class="feedback"></div><div class="actions"><button class="btn" onclick="checkStory()">Periksa urutan</button><button class="btn soft" onclick="resetStory()">Ulangi</button><button class="btn soft" onclick="go('worldB')">← Kembali</button></div></div></section>
+<section id="prefix" class="screen"><div class="panel"><div class="crumb">Dunia 2 / Kosakata</div><h2>🔤 Detektif imbuhan me-</h2><p class="sub">Pilih kata dasar yang tepat untuk kata berimbuhan berikut.</p><div class="question"><div class="bigemoji">🎨</div><h2 style="text-align:center">melukis</h2></div><div class="options"><button class="option" onclick="prefixAnswer(this,false)">lukisan</button><button class="option" onclick="prefixAnswer(this,true)">lukis</button><button class="option" onclick="prefixAnswer(this,false)">pelukis</button><button class="option" onclick="prefixAnswer(this,false)">lukisannya</button></div><div id="pfeedback" class="feedback"></div><div class="actions"><button class="btn soft" onclick="go('worldB')">← Kembali</button></div></div></section>
+<section id="benefits" class="screen"><div class="panel"><div class="crumb">Dunia 2 / Berdiskusi</div><h2>💡 Apa manfaat hobi?</h2><p class="sub">Pilih manfaat yang dapat diperoleh seseorang dari kegiatan hobi.</p><div class="options"><button class="option" onclick="benefit(this,true)">🌱 Mengembangkan keterampilan dan kreativitas</button><button class="option" onclick="benefit(this,true)">😊 Mengisi waktu dengan kegiatan menyenangkan</button><button class="option" onclick="benefit(this,false)">🚫 Membuat kita tidak perlu belajar</button><button class="option" onclick="benefit(this,true)">🤝 Membuka kesempatan bertemu orang dengan minat sama</button></div><div id="bfeedback" class="feedback"></div><div class="actions"><button class="btn soft" onclick="go('worldB')">← Kembali</button></div></div></section>
+<section id="worldC" class="screen"><div class="panel"><div class="crumb">🏠 / Dunia 3</div><h2>🎤 Ini Hobiku</h2><p class="sub">Tidak semua hobi harus umum. Ada orang yang memiliki hobi unik, misalnya merapikan barang atau membuat miniatur. Setiap orang dapat memiliki minat yang berbeda.</p><div class="question"><b>Tantangan:</b> Ingat hobi unik yang pernah kamu temui. Ceritakan apa kegiatannya dan mengapa menurutmu itu menarik.</div><label for="hobbytext"><b>Tulis ceritamu di sini:</b></label><textarea id="hobbytext" class="textbox" placeholder="Aku pernah bertemu seseorang yang hobi ..."></textarea><div class="actions"><button class="btn green" onclick="saveStory()">Simpan ceritaku ⭐</button><button class="btn soft" onclick="go('map')">← Peta belajar</button></div><div id="savefeedback" class="feedback"></div></div></section>
+<div class="footer">HOBI LAND · Media pembelajaran interaktif · Materi dirancang berdasarkan Bab III “Ekspresi Diri Melalui Hobi”</div>
+</main>
+<script>
+let stars=0, soundOn=true, storyOrder=[];
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id==='story')resetStory()}
+function tone(freq=660,dur=.12){if(!soundOn)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.06;o.start();o.stop(c.currentTime+dur)}catch(e){}}
+function soundToggle(){soundOn=!soundOn;document.getElementById('soundlabel').textContent=soundOn?'Aktif':'Mati';tone()}
+function reward(){stars++;document.getElementById('stars').textContent=stars;tone(880,.18)}
+function show(id,msg,ok){let e=document.getElementById(id);e.className='feedback show '+(ok?'good':'bad');e.textContent=msg}
+function answer(btn,ok){document.querySelectorAll('#quizA .option').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');if(ok){show('qfeedback','Hebat! Petunjuk kuas dan cat menunjukkan kegiatan melukis. ⭐',true);reward()}else show('qfeedback','Belum tepat. Perhatikan alat yang digunakan pada petunjuk.',false)}
+function matchAnswer(btn,ok){document.querySelectorAll('#match .option').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');if(ok){show('mfeedback','Benar! Gitar digunakan untuk bermain gitar. ⭐',true);reward()}else show('mfeedback','Coba pikirkan benda apa yang sedang ditampilkan.',false)}
+function readAnswer(btn,ok){if(ok){show('rfeedback','Tepat! Reno ingin membagikan inspirasi kegiatan daur ulang. ⭐',true);reward()}else show('rfeedback','Coba baca kembali informasi tentang tujuan Reno membuat video.',false)}
+let scenes=[['Nina merasa bosan.','😕'],['Nina mencoba kegiatan baru.','🧑‍🎨'],['Nina menyiapkan cat air.','🎨'],['Nina menuang dan mencampur warna.','🫗'],['Nina mengaduk warna dan bereksperimen.','🌀'],['Nina mendapat ide untuk lukisannya.','🖼️']];
+function resetStory(){storyOrder=[];let g=document.getElementById('storygrid');g.innerHTML='';let shuffled=[...scenes].sort(()=>Math.random()-.5);shuffled.forEach((s,i)=>{let d=document.createElement('button');d.className='story';d.innerHTML='<b>'+s[1]+'</b>'+s[0]+'<small class="seq"></small>';d.onclick=()=>{if(d.classList.contains('picked'))return;d.classList.add('picked');storyOrder.push({text:s[0],el:d});d.querySelector('.seq').textContent='Urutan '+storyOrder.length};g.appendChild(d)});document.getElementById('storyfeedback').className='feedback'}
+function checkStory(){let correct=scenes.map(s=>s[0]).join('|'),chosen=storyOrder.map(x=>x.text).join('|');if(chosen===correct){show('storyfeedback','Luar biasa! Kamu berhasil menyusun alur cerita secara runtut. ⭐',true);reward()}else show('storyfeedback','Belum berurutan. Coba pikirkan: apa yang terjadi lebih dahulu, lalu apa yang dilakukan Nina?',false)}
+function prefixAnswer(btn,ok){if(ok){show('pfeedback','Benar! Kata dasar “melukis” adalah “lukis”. ⭐',true);reward()}else show('pfeedback','Coba lagi. Cari bentuk kata sebelum mendapat imbuhan me-.',false)}
+function benefit(btn,ok){btn.classList.toggle('selected');let selected=[...document.querySelectorAll('#benefits .selected')];if(selected.length>=3){show('bfeedback','Bagus! Kamu sudah menemukan beberapa manfaat hobi. Diskusikan juga manfaat lain bersama teman.',true);reward()}}
+function saveStory(){let v=document.getElementById('hobbytext').value.trim();if(v.length<15){show('savefeedback','Ceritamu masih terlalu singkat. Tambahkan kegiatan dan alasan kamu tertarik.',false);return}show('savefeedback','Ceritamu tersimpan di halaman ini. Terima kasih sudah berbagi! ⭐',true);reward()}
+</script></body></html>
